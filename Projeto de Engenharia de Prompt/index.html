@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinControl — Controle Financeiro Pessoal</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Overlay for mobile sidebar -->
+    <div id="sidebar-overlay" class="sidebar-overlay" aria-hidden="true"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Menu principal">
+      <div class="sidebar-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">FinControl</span>
+          <span class="brand-tagline">Finanças Pessoais</span>
+        </div>
+        <button id="sidebar-close" class="icon-btn mobile-only" aria-label="Fechar menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-view="dashboard" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="9" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="5" rx="1"></rect>
+            <rect x="14" y="12" width="7" height="9" rx="1"></rect>
+            <rect x="3" y="16" width="7" height="5" rx="1"></rect>
+          </svg>
+          <span>Dashboard</span>
+        </button>
+
+        <button class="nav-item" data-view="receitas" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="16 12 12 8 8 12"></polyline>
+            <line x1="12" y1="16" x2="12" y2="8"></line>
+          </svg>
+          <span>Cadastrar Receitas</span>
+        </button>
+
+        <button class="nav-item" data-view="despesas" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="8 12 12 16 16 12"></polyline>
+            <line x1="12" y1="8" x2="12" y2="16"></line>
+          </svg>
+          <span>Cadastrar Despesas</span>
+        </button>
+
+        <button class="nav-item" data-view="historico" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+          <span>Histórico</span>
+        </button>
+
+        <button class="nav-item" data-view="planejamento" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20V10"></path>
+            <path d="M18 20V4"></path>
+            <path d="M6 20v-4"></path>
+          </svg>
+          <span>Planejamento</span>
+        </button>
+
+        <button class="nav-item" data-view="relatorios" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path>
+            <path d="M22 12A10 10 0 0 0 12 2v10z"></path>
+          </svg>
+          <span>Relatórios</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="btn-open-categories" class="btn btn-outline-light btn-full" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+            <line x1="7" y1="7" x2="7.01" y2="7"></line>
+          </svg>
+          <span>Gerenciar Categorias</span>
+        </button>
+        <div class="storage-badge">
+          <span class="dot-online"></span>
+          <span>Dados salvos localmente</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="sidebar-toggle" class="icon-btn mobile-only" aria-label="Abrir menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <div>
+            <h1 id="page-title" class="page-title">Dashboard Financeiro</h1>
+            <p id="page-subtitle" class="page-subtitle">Visão geral das suas finanças pessoais</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-success btn-sm" data-quick-nav="receitas" type="button">+ Receita</button>
+          <button class="btn btn-primary btn-sm" data-quick-nav="despesas" type="button">+ Despesa</button>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <!-- VIEW 1: DASHBOARD -->
+        <section id="view-dashboard" class="view active" aria-labelledby="page-title">
+          <!-- Budget Alert Banner (shown dynamically when near/over limit) -->
+          <div id="dashboard-budget-alert" class="alert-banner hidden" role="alert"></div>
+
+          <!-- KPI Summary Cards -->
+          <div class="kpi-grid">
+            <article class="kpi-card kpi-balance">
+              <div class="kpi-header">
+                <span class="kpi-label">Saldo Atual</span>
+                <span class="kpi-icon blue">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                    <line x1="2" y1="10" x2="22" y2="10"></line>
+                  </svg>
+                </span>
+              </div>
+              <div id="kpi-saldo-atual" class="kpi-value">R$ 0,00</div>
+              <div class="kpi-meta">Acumulado de todas as movimentações</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Total de Receitas</span>
+                <span class="kpi-icon green">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                    <polyline points="17 6 23 6 23 12"></polyline>
+                  </svg>
+                </span>
+              </div>
+              <div id="kpi-total-receitas" class="kpi-value text-green">R$ 0,00</div>
+              <div id="kpi-receitas-count" class="kpi-meta">0 lançamentos</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Total de Despesas</span>
+                <span class="kpi-icon red">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="23 18 13.5 8.5 8.5 13.5 1 6"></polyline>
+                    <polyline points="17 18 23 18 23 12"></polyline>
+                  </svg>
+                </span>
+              </div>
+              <div id="kpi-total-despesas" class="kpi-value text-red">R$ 0,00</div>
+              <div id="kpi-despesas-count" class="kpi-meta">0 lançamentos</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Resultado do Mês</span>
+                <span class="kpi-icon slate">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                  </svg>
+                </span>
+              </div>
+              <div id="kpi-resultado-mensal" class="kpi-value">R$ 0,00</div>
+              <div id="kpi-resultado-mes-label" class="kpi-meta">Mês atual</div>
+            </article>
+          </div>
+
+          <!-- Charts Row -->
+          <div class="charts-grid">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Receitas vs. Despesas (Últimos 6 meses)</h2>
+                  <p class="card-subtitle">Comparativo mensal de entradas e saídas</p>
+                </div>
+              </div>
+              <div class="chart-box">
+                <canvas id="chart-dashboard-bar"></canvas>
+                <div id="empty-dashboard-bar" class="chart-empty hidden">
+                  Cadastre receitas ou despesas para visualizar o comparativo mensal.
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Despesas por Categoria</h2>
+                  <p class="card-subtitle">Distribuição no mês atual</p>
+                </div>
+              </div>
+              <div class="chart-box donut-layout">
+                <canvas id="chart-dashboard-donut"></canvas>
+                <div id="legend-dashboard-donut" class="chart-legend"></div>
+                <div id="empty-dashboard-donut" class="chart-empty hidden">
+                  Nenhuma despesa registrada neste mês.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Row: Recent Transactions & Budget Status -->
+          <div class="dashboard-bottom-grid">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Últimas Movimentações</h2>
+                  <p class="card-subtitle">Registros mais recentes</p>
+                </div>
+                <button class="btn btn-link" data-quick-nav="historico" type="button">Ver histórico completo →</button>
+              </div>
+              <div id="dashboard-recent-list" class="recent-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Orçamento Mensal</h2>
+                  <p class="card-subtitle">Acompanhamento do limite definido</p>
+                </div>
+                <button class="btn btn-link" data-quick-nav="planejamento" type="button">Configurar →</button>
+              </div>
+              <div id="dashboard-budget-summary" class="budget-summary-box"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: CADASTRAR RECEITAS -->
+        <section id="view-receitas" class="view">
+          <div class="two-col-layout">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Nova Receita</h2>
+                  <p class="card-subtitle">Registre entradas como salário, mesada, extras ou investimentos</p>
+                </div>
+              </div>
+              <form id="form-receita" class="form-grid" novalidate>
+                <div class="form-group">
+                  <label for="receita-descricao">Descrição <span class="req">*</span></label>
+                  <input type="text" id="receita-descricao" name="descricao" placeholder="Ex.: Salário mensal, Freelance..." maxlength="100" required />
+                  <span class="field-error" id="err-receita-descricao"></span>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="receita-valor">Valor (R$) <span class="req">*</span></label>
+                    <input type="number" id="receita-valor" name="valor" placeholder="0,00" step="0.01" min="0.01" required />
+                    <span class="field-error" id="err-receita-valor"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="receita-data">Data <span class="req">*</span></label>
+                    <input type="date" id="receita-data" name="data" required />
+                    <span class="field-error" id="err-receita-data"></span>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <div class="label-row">
+                    <label for="receita-categoria">Categoria <span class="req">*</span></label>
+                    <button type="button" class="btn-inline-add" data-add-category="receita">+ Nova categoria</button>
+                  </div>
+                  <select id="receita-categoria" name="categoria" required></select>
+                  <span class="field-error" id="err-receita-categoria"></span>
+                </div>
+
+                <div class="form-actions">
+                  <button type="reset" class="btn btn-secondary">Limpar</button>
+                  <button type="submit" class="btn btn-success">Salvar Receita</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Receitas Recentes</h2>
+                  <p class="card-subtitle">Últimas entradas cadastradas</p>
+                </div>
+              </div>
+              <div id="recent-receitas-list" class="recent-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: CADASTRAR DESPESAS -->
+        <section id="view-despesas" class="view">
+          <div class="two-col-layout">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Nova Despesa</h2>
+                  <p class="card-subtitle">Registre gastos com alimentação, transporte, moradia, lazer e mais</p>
+                </div>
+              </div>
+              <form id="form-despesa" class="form-grid" novalidate>
+                <div class="form-group">
+                  <label for="despesa-descricao">Descrição <span class="req">*</span></label>
+                  <input type="text" id="despesa-descricao" name="descricao" placeholder="Ex.: Supermercado, Aluguel, Transporte..." maxlength="100" required />
+                  <span class="field-error" id="err-despesa-descricao"></span>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="despesa-valor">Valor (R$) <span class="req">*</span></label>
+                    <input type="number" id="despesa-valor" name="valor" placeholder="0,00" step="0.01" min="0.01" required />
+                    <span class="field-error" id="err-despesa-valor"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="despesa-data">Data <span class="req">*</span></label>
+                    <input type="date" id="despesa-data" name="data" required />
+                    <span class="field-error" id="err-despesa-data"></span>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <div class="label-row">
+                    <label for="despesa-categoria">Categoria <span class="req">*</span></label>
+                    <button type="button" class="btn-inline-add" data-add-category="despesa">+ Nova categoria</button>
+                  </div>
+                  <select id="despesa-categoria" name="categoria" required></select>
+                  <span class="field-error" id="err-despesa-categoria"></span>
+                </div>
+
+                <div class="form-actions">
+                  <button type="reset" class="btn btn-secondary">Limpar</button>
+                  <button type="submit" class="btn btn-primary">Salvar Despesa</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Despesas Recentes</h2>
+                  <p class="card-subtitle">Últimos gastos cadastrados</p>
+                </div>
+              </div>
+              <div id="recent-despesas-list" class="recent-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: HISTÓRICO FINANCEIRO -->
+        <section id="view-historico" class="view">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Histórico de Movimentações</h2>
+                <p class="card-subtitle">Pesquise, filtre, edite ou exclua seus lançamentos</p>
+              </div>
+              <button id="btn-export-csv" class="btn btn-secondary btn-sm" type="button">
+                Exportar CSV
+              </button>
+            </div>
+
+            <!-- Filters Bar -->
+            <div class="filters-bar">
+              <div class="filter-field search-field">
+                <label for="filter-search">Pesquisar</label>
+                <input type="search" id="filter-search" placeholder="Buscar por descrição..." />
+              </div>
+
+              <div class="filter-field">
+                <label for="filter-type">Tipo</label>
+                <select id="filter-type">
+                  <option value="todos">Todos</option>
+                  <option value="receita">Receitas</option>
+                  <option value="despesa">Despesas</option>
+                </select>
+              </div>
+
+              <div class="filter-field">
+                <label for="filter-category">Categoria</label>
+                <select id="filter-category">
+                  <option value="todas">Todas as categorias</option>
+                </select>
+              </div>
+
+              <div class="filter-field">
+                <label for="filter-start-date">Data Inicial</label>
+                <input type="date" id="filter-start-date" />
+              </div>
+
+              <div class="filter-field">
+                <label for="filter-end-date">Data Final</label>
+                <input type="date" id="filter-end-date" />
+              </div>
+
+              <div class="filter-actions">
+                <button id="btn-clear-filters" class="btn btn-secondary btn-sm" type="button">Limpar Filtros</button>
+              </div>
+            </div>
+
+            <!-- Filtered Summary Strip -->
+            <div id="history-summary-strip" class="history-summary-strip">
+              <span>Exibindo <strong id="hist-count">0</strong> movimentações</span>
+              <span>Receitas: <strong id="hist-sum-receitas" class="text-green">R$ 0,00</strong></span>
+              <span>Despesas: <strong id="hist-sum-despesas" class="text-red">R$ 0,00</strong></span>
+              <span>Saldo do filtro: <strong id="hist-sum-saldo">R$ 0,00</strong></span>
+            </div>
+
+            <!-- Table -->
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Data</th>
+                    <th>Descrição</th>
+                    <th>Categoria</th>
+                    <th>Tipo</th>
+                    <th class="text-right">Valor</th>
+                    <th class="text-center">Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="history-table-body"></tbody>
+              </table>
+            </div>
+            <div id="history-empty" class="empty-state hidden">
+              Nenhuma movimentação encontrada para os filtros selecionados.
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: PLANEJAMENTO FINANCEIRO -->
+        <section id="view-planejamento" class="view">
+          <div class="two-col-layout">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Limite Global Mensal</h2>
+                  <p class="card-subtitle">Defina o teto máximo de gastos para o mês selecionado</p>
+                </div>
+              </div>
+
+              <form id="form-budget-global" class="form-grid" novalidate>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="budget-month">Mês de Referência</label>
+                    <input type="month" id="budget-month" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="budget-global-limit">Limite Mensal (R$) <span class="req">*</span></label>
+                    <input type="number" id="budget-global-limit" placeholder="Ex.: 3000,00" step="0.01" min="0.01" required />
+                    <span class="field-error" id="err-budget-global"></span>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="budget-alert-threshold">Alerta ao atingir (%)</label>
+                  <select id="budget-alert-threshold">
+                    <option value="70">70% do limite</option>
+                    <option value="80" selected>80% do limite (Recomendado)</option>
+                    <option value="90">90% do limite</option>
+                  </select>
+                </div>
+
+                <div class="form-actions">
+                  <button type="button" id="btn-remove-global-budget" class="btn btn-secondary">Remover Limite</button>
+                  <button type="submit" class="btn btn-primary">Salvar Limite Mensal</button>
+                </div>
+              </form>
+
+              <div id="budget-global-progress" class="budget-progress-panel"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Limites por Categoria</h2>
+                  <p class="card-subtitle">Controle detalhado de gastos por categoria de despesa</p>
+                </div>
+              </div>
+
+              <form id="form-budget-category" class="form-inline-budget" novalidate>
+                <div class="form-group">
+                  <label for="budget-cat-select">Categoria</label>
+                  <select id="budget-cat-select" required></select>
+                </div>
+                <div class="form-group">
+                  <label for="budget-cat-limit">Limite (R$)</label>
+                  <input type="number" id="budget-cat-limit" placeholder="0,00" step="0.01" min="0.01" required />
+                </div>
+                <button type="submit" class="btn btn-success">Definir</button>
+              </form>
+              <span class="field-error" id="err-budget-cat"></span>
+
+              <div id="budget-categories-list" class="budget-categories-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 6: RELATÓRIOS -->
+        <section id="view-relatorios" class="view">
+          <div class="card report-controls-card">
+            <div class="report-controls">
+              <div class="filter-field">
+                <label for="report-period-type">Tipo de Relatório</label>
+                <select id="report-period-type">
+                  <option value="mensal">Mensal</option>
+                  <option value="anual">Anual</option>
+                </select>
+              </div>
+
+              <div class="filter-field" id="report-month-wrap">
+                <label for="report-month">Mês</label>
+                <input type="month" id="report-month" />
+              </div>
+
+              <div class="filter-field hidden" id="report-year-wrap">
+                <label for="report-year">Ano</label>
+                <select id="report-year"></select>
+              </div>
+
+              <div class="filter-actions">
+                <button id="btn-print-report" class="btn btn-secondary btn-sm" type="button">Imprimir Relatório</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="kpi-grid report-kpis">
+            <article class="kpi-card">
+              <span class="kpi-label">Receitas no Período</span>
+              <div id="rep-receitas" class="kpi-value text-green">R$ 0,00</div>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Despesas no Período</span>
+              <div id="rep-despesas" class="kpi-value text-red">R$ 0,00</div>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Resultado Líquido</span>
+              <div id="rep-resultado" class="kpi-value">R$ 0,00</div>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Taxa de Economia</span>
+              <div id="rep-economia" class="kpi-value text-blue">0%</div>
+            </article>
+          </div>
+
+          <div class="charts-grid">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Comparativo: Receitas vs. Despesas</h2>
+                  <p class="card-subtitle" id="rep-bar-subtitle">Visão do período selecionado</p>
+                </div>
+              </div>
+              <div class="chart-box">
+                <canvas id="chart-report-bar"></canvas>
+                <div id="empty-report-bar" class="chart-empty hidden">Sem movimentações para o período.</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Gastos por Categoria</h2>
+                  <p class="card-subtitle">Participação percentual das despesas</p>
+                </div>
+              </div>
+              <div class="chart-box donut-layout">
+                <canvas id="chart-report-donut"></canvas>
+                <div id="legend-report-donut" class="chart-legend"></div>
+                <div id="empty-report-donut" class="chart-empty hidden">Nenhuma despesa registrada no período.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Evolução do Saldo ao Longo do Tempo</h2>
+                <p class="card-subtitle">Saldo acumulado com base no histórico cadastrado</p>
+              </div>
+            </div>
+            <div class="chart-box chart-tall">
+              <canvas id="chart-report-line"></canvas>
+              <div id="empty-report-line" class="chart-empty hidden">Cadastre movimentações para acompanhar a evolução do saldo.</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Detalhamento por Categoria</h2>
+                <p class="card-subtitle">Totais de receitas e despesas agrupados no período</p>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Categoria</th>
+                    <th>Tipo</th>
+                    <th class="text-right">Qtd.</th>
+                    <th class="text-right">Total</th>
+                    <th class="text-right">% do Tipo</th>
+                  </tr>
+                </thead>
+                <tbody id="report-category-table"></tbody>
+              </table>
+            </div>
+            <div id="report-table-empty" class="empty-state hidden">Nenhum dado disponível para o período.</div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL: GERENCIAR CATEGORIAS -->
+  <div id="modal-categories" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-cat-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modal-cat-title">Gerenciar Categorias</h2>
+        <button class="icon-btn modal-close" data-close-modal="modal-categories" aria-label="Fechar">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="form-new-category" class="category-add-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="new-cat-name">Nome da Categoria <span class="req">*</span></label>
+              <input type="text" id="new-cat-name" placeholder="Ex.: Investimentos, Assinaturas..." maxlength="40" required />
+            </div>
+            <div class="form-group">
+              <label for="new-cat-type">Tipo</label>
+              <select id="new-cat-type">
+                <option value="despesa">Despesa</option>
+                <option value="receita">Receita</option>
+              </select>
+            </div>
+          </div>
+          <span class="field-error" id="err-new-category"></span>
+          <button type="submit" class="btn btn-primary btn-sm">Adicionar Categoria</button>
+        </form>
+
+        <div class="categories-split">
+          <div>
+            <h3 class="cat-group-title text-green">Categorias de Receita</h3>
+            <ul id="list-cat-receita" class="cat-list"></ul>
+          </div>
+          <div>
+            <h3 class="cat-group-title text-red">Categorias de Despesa</h3>
+            <ul id="list-cat-despesa" class="cat-list"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: EDITAR MOVIMENTAÇÃO -->
+  <div id="modal-edit-tx" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-edit-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modal-edit-title">Editar Movimentação</h2>
+        <button class="icon-btn modal-close" data-close-modal="modal-edit-tx" aria-label="Fechar">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="form-edit-tx" class="form-grid" novalidate>
+          <input type="hidden" id="edit-tx-id" />
+          <div class="form-group">
+            <label for="edit-tx-type">Tipo</label>
+            <select id="edit-tx-type">
+              <option value="receita">Receita</option>
+              <option value="despesa">Despesa</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="edit-tx-descricao">Descrição <span class="req">*</span></label>
+            <input type="text" id="edit-tx-descricao" maxlength="100" required />
+            <span class="field-error" id="err-edit-descricao"></span>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="edit-tx-valor">Valor (R$) <span class="req">*</span></label>
+              <input type="number" id="edit-tx-valor" step="0.01" min="0.01" required />
+              <span class="field-error" id="err-edit-valor"></span>
+            </div>
+            <div class="form-group">
+              <label for="edit-tx-data">Data <span class="req">*</span></label>
+              <input type="date" id="edit-tx-data" required />
+              <span class="field-error" id="err-edit-data"></span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="edit-tx-categoria">Categoria <span class="req">*</span></label>
+            <select id="edit-tx-categoria" required></select>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary" data-close-modal="modal-edit-tx">Cancelar</button>
+            <button type="submit" class="btn btn-primary">Salvar Alterações</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CONFIRMAÇÃO -->
+  <div id="modal-confirm" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2 id="confirm-title">Confirmar Exclusão</h2>
+        <button class="icon-btn modal-close" data-close-modal="modal-confirm" aria-label="Fechar">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-message" class="confirm-text">Tem certeza que deseja excluir este registro?</p>
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" data-close-modal="modal-confirm">Cancelar</button>
+          <button type="button" id="btn-confirm-action" class="btn btn-danger">Excluir</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="js/storage.js" defer></script>
+  <script src="js/charts.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
